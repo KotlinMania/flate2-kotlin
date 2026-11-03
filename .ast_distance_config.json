@@ -5,7 +5,7 @@
     "lang": "rust"
   },
   "target": {
-    "path": "src/commonMain/kotlin/io/github/kotlinmania/flate2",
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/flate2",
     "lang": "kotlin"
   },
   "checks": {
