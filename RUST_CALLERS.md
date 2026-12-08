@@ -16,52 +16,61 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `flate2` | `flate2` | 36 | 9 | 8 | 9 |
+| `flate2` | `flate2` | 47 | 11 | 10 | 9 |
 
 ## `flate2`
 
-### Inbound symbols (16 distinct, 36 total `use` sites)
+### Inbound symbols (18 distinct, 47 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `flate2`.
 
-#### `flate2::Compression` — 9 site(s) (4 codex, 5 other, 7 caller crates)
+#### `flate2::Compression` — 11 site(s) (4 codex, 7 other, 9 caller crates)
 
 - ✅ `codex-kotlin/codex-app-server` `tests/suite/v2/plugin_install.rs:32` — `use flate2::Compression`
 - ✅ `codex-kotlin/codex-app-server` `tests/suite/v2/plugin_list.rs:22` — `use flate2::Compression`
 - ✅ `codex-kotlin/codex-core-plugins` `src/remote/share.rs:5` — `use flate2::Compression`
 - ✅ `codex-kotlin/codex-core-plugins` `src/remote_bundle.rs:539` — `use flate2::Compression`
 - `opentelemetry-otlp-kotlin/opentelemetry-otlp` `src/exporter/http/mod.rs:318` — `use flate2::Compression`
+- `parquet-kotlin/parquet` `src/compression.rs:285` — `use flate2::Compression`
 - `rama-http-kotlin/rama-http` `src/layer/decompression/request/mod.rs:12` — `use flate2::Compression`
 - `syntect-kotlin/syntect` `src/dumps.rs:29` — `use flate2::Compression`
+- `tower-http-kotlin/tower-http` `src/decompression/request/mod.rs:10` — `use flate2::Compression`
 - `tungstenite-kotlin/tungstenite` `src/extensions/compression/deflate/config.rs:2` — `use flate2::Compression`
 - `zip-kotlin/zip` `src/write.rs:33` — `use flate2::Compression`
 
-#### `flate2::write::GzEncoder` — 6 site(s) (4 codex, 2 other, 4 caller crates)
+#### `flate2::write::GzEncoder` — 8 site(s) (4 codex, 4 other, 6 caller crates)
 
 - ✅ `codex-kotlin/codex-app-server` `tests/suite/v2/plugin_install.rs:33` — `use flate2::write::GzEncoder`
 - ✅ `codex-kotlin/codex-app-server` `tests/suite/v2/plugin_list.rs:23` — `use flate2::write::GzEncoder`
 - ✅ `codex-kotlin/codex-core-plugins` `src/remote/share.rs:6` — `use flate2::write::GzEncoder`
 - ✅ `codex-kotlin/codex-core-plugins` `src/remote_bundle.rs:540` — `use flate2::write::GzEncoder`
 - `opentelemetry-otlp-kotlin/opentelemetry-otlp` `src/exporter/http/mod.rs:318` — `use flate2::write::GzEncoder`
+- `parquet-kotlin/parquet` `src/bin/parquet-fromcsv.rs:427` — `use flate2::write::GzEncoder`
 - `rama-http-kotlin/rama-http` `src/layer/decompression/request/mod.rs:12` — `use flate2::write::GzEncoder`
+- `tower-http-kotlin/tower-http` `src/decompression/request/mod.rs:10` — `use flate2::write::GzEncoder`
 
-#### `flate2::read::GzDecoder` — 5 site(s) (1 codex, 4 other, 5 caller crates)
+#### `flate2::read::GzDecoder` — 6 site(s) (1 codex, 5 other, 6 caller crates)
 
 - ✅ `codex-kotlin/codex-core-plugins` `src/remote_bundle.rs:10` — `use flate2::read::GzDecoder`
 - `opentelemetry-otlp-kotlin/opentelemetry-otlp` `src/exporter/http/mod.rs:829` — `use flate2::read::GzDecoder`
 - `rama-http-kotlin/rama-http` `src/layer/compression/mod.rs:108` — `use flate2::read::GzDecoder`
 - `syn-kotlin/syn` `tests/repo/mod.rs:7` — `use flate2::read::GzDecoder`
 - `tonic-kotlin/tonic` `src/codec/compression.rs:4` — `use flate2::read::GzDecoder`
+- `tower-http-kotlin/tower-http` `src/compression/mod.rs:98` — `use flate2::read::GzDecoder`
 
-#### `flate2::bufread::DeflateDecoder` — 2 site(s) (0 codex, 2 other, 1 caller crates)
+#### `flate2::bufread::DeflateDecoder` — 4 site(s) (0 codex, 4 other, 2 caller crates)
 
 - `rama-http-kotlin/rama-http` `src/service/fs/serve_dir/tests.rs:7` — `use flate2::bufread::DeflateDecoder`
 - `rama-http-kotlin/rama-http` `src/service/fs/serve_file.rs:180` — `use flate2::bufread::DeflateDecoder`
+- `tower-http-kotlin/tower-http` `src/services/fs/serve_dir/tests.rs:5` — `use flate2::bufread::DeflateDecoder`
+- `tower-http-kotlin/tower-http` `src/services/fs/serve_file.rs:154` — `use flate2::bufread::DeflateDecoder`
 
-#### `flate2::bufread::GzDecoder` — 2 site(s) (0 codex, 2 other, 1 caller crates)
+#### `flate2::bufread::GzDecoder` — 4 site(s) (0 codex, 4 other, 2 caller crates)
 
 - `rama-http-kotlin/rama-http` `src/service/fs/serve_dir/tests.rs:7` — `use flate2::bufread::GzDecoder`
 - `rama-http-kotlin/rama-http` `src/service/fs/serve_file.rs:181` — `use flate2::bufread::GzDecoder`
+- `tower-http-kotlin/tower-http` `src/services/fs/serve_dir/tests.rs:5` — `use flate2::bufread::GzDecoder`
+- `tower-http-kotlin/tower-http` `src/services/fs/serve_file.rs:155` — `use flate2::bufread::GzDecoder`
 
 #### `flate2::write::DeflateEncoder` — 2 site(s) (0 codex, 2 other, 2 caller crates)
 
@@ -92,6 +101,10 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 
 - `syntect-kotlin/syntect` `src/dumps.rs:25` — `use flate2::bufread::ZlibDecoder`
 
+#### `flate2::read` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `parquet-kotlin/parquet` `src/compression.rs:285` — `use flate2::read`
+
 #### `flate2::read::GzEncoder` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `tonic-kotlin/tonic` `src/codec/compression.rs:4` — `use flate2::read::GzEncoder`
@@ -103,6 +116,10 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 #### `flate2::read::ZlibEncoder` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `tonic-kotlin/tonic` `src/codec/compression.rs:6` — `use flate2::read::ZlibEncoder`
+
+#### `flate2::write` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `parquet-kotlin/parquet` `src/compression.rs:285` — `use flate2::write`
 
 #### `flate2::write::ZlibEncoder` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
